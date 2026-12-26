@@ -418,6 +418,19 @@
       font-weight: bold;
     }
   </style>
+  <!-- Yandex.Metrika counter -->
+	<script type="text/javascript">
+		(function(m,e,t,r,i,k,a){
+			m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+			m[i].l=1*new Date();
+			for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+			k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+		})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115885917', 'ym');
+
+		ym(115885917, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+	</script>
+	<noscript><div><img src="https://mc.yandex.ru/watch/115885917" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
   <div class="container">
@@ -889,6 +902,7 @@
         }
 
         if (cleanPayload === expectedRaw && !hasEnter) {
+		  trackEvent('scan_error', { reason: 'Нет суффикса Enter', test: testType, mode: connMode });
           card.className = 'verdict-card warning';
           titleEl.textContent = 'Почти идеально, но нет суффикса Enter';
           descEl.textContent = 'Код маркировки и символ <GS> считаны верно, однако сканер не нажимает Enter после передачи данных.';
@@ -901,6 +915,7 @@
 
         if (cleanPayload === expectedRaw) {
           card.className = 'verdict-card success';
+		  trackEvent('scan_success', { test: testType, mode: connMode });
           titleEl.textContent = 'Ваш сканер настроен верно!';
           descEl.textContent = 'Код маркировки «Честный ЗНАК» считан без ошибок. Разделители <GS> (2 шт.) и суффикс завершения строки на месте.' +
             (aimPrefix ? ' Обнаружен префикс стандарта: ' + aimPrefix : '');
@@ -937,6 +952,7 @@
         }
 
         if (cleanPayload === expectedRaw && !hasEnter) {
+		  trackEvent('scan_error', { reason: 'Нет суффикса Enter', test: testType, mode: connMode });
           card.className = 'verdict-card warning';
           titleEl.textContent = 'Марка ЕГАИС считана, но нет суффикса Enter';
           descEl.textContent = 'Все 150 символов PDF417 переданы верно, но отсутствует символ завершения строки (CR).';
@@ -949,6 +965,7 @@
 
         if (cleanPayload === expectedRaw) {
           card.className = 'verdict-card success';
+		  trackEvent('scan_success', { test: testType, mode: connMode });
           titleEl.textContent = 'Сканер готов к работе с ЕГАИС!';
           descEl.textContent = 'Акцизная марка PDF417 (150 символов) считана полностью без потерь, регистр и суффикс Enter в норме.' +
             (aimPrefix ? ' Префикс стандарта: ' + aimPrefix : '');
@@ -960,6 +977,7 @@
       // 3. Проверка для линейного штрихкода EAN-13
       if (testType === 'basic' && cleanPayload === expectedRaw) {
         card.className = 'verdict-card success';
+		trackEvent('scan_success', { test: testType, mode: connMode });
         titleEl.textContent = 'Ваш сканер настроен верно!';
         descEl.textContent = hasEnter
           ? 'Товарный штрихкод EAN-13 считан корректно, суффикс Enter присутствует.'
@@ -1015,23 +1033,18 @@
       const query = model
         ? model + ' инструкция по настройке честный знак'
         : 'настройка сканера штрихкодов для честного знака инструкция';
+	  trackEvent('manual_search', { model: model || 'пустой запрос' });
       window.open('https://yandex.ru/search/?text=сканер ' + encodeURIComponent(query), '_blank');
     }
 
     window.addEventListener('DOMContentLoaded', generateNewCode);
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115885917', 'ym');
+	// --- АНАЛИТИКА (ЯНДЕКС МЕТРИКА) ---
+    function trackEvent(goalName, params) {
+      if (typeof ym === 'function') {
+        ym(115885917, 'reachGoal', goalName, params || {});
+      }
+    }
 
-    ym(115885917, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115885917" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
   </script>
 </body>
 </html>
