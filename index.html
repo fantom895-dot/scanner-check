@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Проверка сканера штрихкодов для Честного ЗНАКа</title>
+  <meta name="description" content="Бесплатная онлайн-проверка 2D-сканера штрихкодов для Честного ЗНАКа, ЕГАИС и 1С. Диагностика GS1 DataMatrix, символа GS (ASCII 29), инверсных кодов, PDF417, суффикса Enter и режима COM-порта.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
   <!-- Библиотека для генерации валидных GS1 DataMatrix, QR и EAN-13 -->
   <script src="bwip-js-min.js"></script>
   <style>
@@ -417,6 +420,67 @@
       border-radius: 4px;
       font-weight: bold;
     }
+	/* SEO-блок Частые вопросы */
+    .faq-section {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .faq-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-left: 12px;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-item p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
   </style>
   <!-- Yandex.Metrika counter -->
 	<script type="text/javascript">
@@ -543,6 +607,37 @@
         <div id="techMeta" style="color: var(--muted);"></div>
       </div>
     </details>
+
+    <!-- Полезная информация и ответы на частые вопросы (SEO) -->
+    <section class="faq-section">
+      <h2>Частые вопросы по настройке сканера для маркировки и 1С</h2>
+
+      <details class="faq-item">
+        <summary>Как проверить сканер штрихкодов на соответствие требованиям «Честного ЗНАКа»?</summary>
+        <p>Выберите вкладку <strong>«Честный ЗНАК (Обычный)»</strong> или <strong>«Честный ЗНАК (Инверсный)»</strong>, наведите сканер на сгенерированный код DataMatrix и нажмите курок. Сервис автоматически проверит наличие служебного символа-разделителя <code>&lt;GS&gt;</code> (ASCII 29), корректность регистра криптохвоста, раскладку клавиатуры и суффикс завершения строки <code>Enter</code>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Почему 1С или кассовая программа не принимает код маркировки, хотя сканер пищит?</summary>
+        <p>Чаще всего причина в том, что сканер работает в режиме эмуляции клавиатуры (USB-HID) и вырезает невидимый разделитель <code>&lt;GS&gt;</code>, либо на компьютере включена русская раскладка или <code>Caps Lock</code>. Без символа <code>&lt;GS&gt;</code> система маркировки не может отделить серийный номер от криптоподписи.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Что лучше выбрать для 1С и ПИОТ: эмуляцию клавиатуры или COM-порт (USB-COM)?</summary>
+        <p>Для работы с «Честным ЗНАКом» в 1С и модулях ТС ПИоТ рекомендуется перевести сканер в режим <strong>эмуляции COM-порта (USB-COM / USB Serial)</strong>. В этом режиме данные передаются напрямую в программу в виде байтов: не зависит раскладка клавиатуры, не влияет <code>Caps Lock</code> и гарантированно сохраняется символ <code>&lt;GS&gt;</code>.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Зачем нужна проверка инверсного DataMatrix (белый код на чёрном фоне)?</summary>
+        <p>На пачках сигарет, некоторых видах пива, молочной продукции и напитков код маркировки нанесён светлой краской на тёмном фоне. Многие 2D-сканеры «из коробки» читают только чёрные коды на белом фоне, поэтому чтение инверсных кодов нужно включать отдельным сервисным штрихкодом из инструкции.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>Как проверить сканер для работы с алкоголем в ЕГАИС?</summary>
+        <p>Переключитесь на вкладку <strong>«ЕГАИС (Алкоголь)»</strong>. Сервис сгенерирует тестовую акцизную марку формата <strong>PDF417</strong> длиной 150 символов и проверит, не обрезает ли сканер длинную строку при передаче и соблюдается ли верхний регистр символов.</p>
+      </details>
+    </section>
+
   </div>
   <script>
     // --- СОСТОЯНИЕ ПРИЛОЖЕНИЯ ---
